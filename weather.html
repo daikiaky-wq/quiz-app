@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>東京の天気</title>
+  <link rel="stylesheet" href="weather.css">
+</head>
+<body>
+  <div class="container">
+    <div class="weather-card">
+
+      <div id="loading-state" class="state-box">
+        <div class="spinner"></div>
+        <p>天気データを取得中...</p>
+      </div>
+
+      <div id="error-state" class="state-box hidden">
+        <p class="error-icon">⚠️</p>
+        <p id="error-message">エラーが発生しました。</p>
+      </div>
+
+      <div id="weather-content" class="hidden">
+        <div class="weather-header">
+          <div>
+            <h1 id="city-name"></h1>
+            <p id="date-text" class="date-text"></p>
+          </div>
+          <button id="reload-btn" class="reload-btn" title="更新">↻</button>
+        </div>
+
+        <div class="weather-main">
+          <img id="weather-icon" src="" alt="天気アイコン" class="weather-icon">
+          <div class="temp-wrapper">
+            <span id="temp" class="temp"></span>
+            <span class="unit">°C</span>
+          </div>
+          <p id="weather-desc" class="weather-desc"></p>
+        </div>
+
+        <div class="weather-details">
+          <div class="detail-item">
+            <span class="detail-label">体感温度</span>
+            <span id="feels-like" class="detail-value"></span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">湿度</span>
+            <span id="humidity" class="detail-value"></span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">風速</span>
+            <span id="wind-speed" class="detail-value"></span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">最高 / 最低</span>
+            <span id="temp-range" class="detail-value"></span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <script src="config.js"></script>
+  <script src="weather.js"></script>
+</body>
+</html>
